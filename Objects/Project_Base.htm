@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\Project_Base.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\Project_Base.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Tue Dec  1 14:14:59 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Tue Dec  1 16:47:43 2026
 <BR><P>
 <H3>Maximum Stack Usage =        224 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -886,7 +886,7 @@ Global Symbols
 
 <P><STRONG><a name="[180]"></a>__semihosting_library_function</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, indicate_semi.o(.text), UNUSED)
 
-<P><STRONG><a name="[18]"></a>ADC0_IRQHandler</STRONG> (Thumb, 188 bytes, Stack size 24 bytes, adc.o(.text.ADC0_IRQHandler))
+<P><STRONG><a name="[18]"></a>ADC0_IRQHandler</STRONG> (Thumb, 248 bytes, Stack size 24 bytes, adc.o(.text.ADC0_IRQHandler))
 <BR><BR>[Stack]<UL><LI>Max Depth = 100<LI>Call Chain = ADC0_IRQHandler &rArr; Control_HBLED &rArr; UpdatePID_FX &rArr; Multiply_FX &rArr; __aeabi_lmul
 </UL>
 <BR>[Calls]<UL><LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osMessageQueueGet
@@ -1064,8 +1064,8 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[b8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_Init
 </UL>
 
-<P><STRONG><a name="[bc]"></a>LCD_TS_Read</STRONG> (Thumb, 424 bytes, Stack size 48 bytes, touchscreen.o(.text.LCD_TS_Read))
-<BR><BR>[Stack]<UL><LI>Max Depth = 128<LI>Call Chain = LCD_TS_Read &rArr; request_conversion &rArr; osMessageQueueGet &rArr; osRtxPostProcess &rArr; osRtxKernelErrorNotify
+<P><STRONG><a name="[bc]"></a>LCD_TS_Read</STRONG> (Thumb, 444 bytes, Stack size 56 bytes, touchscreen.o(.text.LCD_TS_Read))
+<BR><BR>[Stack]<UL><LI>Max Depth = 176<LI>Call Chain = LCD_TS_Read &rArr; request_conversion &rArr; osMessageQueueGet &rArr; osRtxPostProcess &rArr; osRtxKernelErrorNotify
 </UL>
 <BR>[Calls]<UL><LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;request_conversion
 <LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osDelay
@@ -1597,15 +1597,16 @@ Global Symbols
 <P><STRONG><a name="[ed]"></a>osKernelGetState</STRONG> (Thumb, 40 bytes, Stack size 8 bytes, rtx_kernel.o(.text.osKernelGetState))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = osKernelGetState
 </UL>
-<BR>[Called By]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__user_perthread_libspace
-<LI><a href="#[54]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_mutex_release
+<BR>[Called By]<UL><LI><a href="#[54]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_mutex_release
 <LI><a href="#[53]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_mutex_acquire
+<LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__user_perthread_libspace
 </UL>
 
 <P><STRONG><a name="[cf]"></a>osKernelGetTickCount</STRONG> (Thumb, 32 bytes, Stack size 8 bytes, rtx_kernel.o(.text.osKernelGetTickCount))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = osKernelGetTickCount
 </UL>
 <BR>[Called By]<UL><LI><a href="#[35]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Thread_Fault_Injector
+<LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;request_conversion
 <LI><a href="#[34]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Thread_Read_Accelerometer
 <LI><a href="#[33]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Thread_Update_Setpoint
 <LI><a href="#[32]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Thread_Draw_UI_Controls
@@ -1618,8 +1619,8 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osRtxKernelBeforeInit
 </UL>
-<BR>[Called By]<UL><LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_platform_post_stackheap_init
-<LI><a href="#[66]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
+<BR>[Called By]<UL><LI><a href="#[66]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
+<LI><a href="#[62]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_platform_post_stackheap_init
 </UL>
 
 <P><STRONG><a name="[cc]"></a>osKernelLock</STRONG> (Thumb, 32 bytes, Stack size 8 bytes, rtx_kernel.o(.text.osKernelLock))
@@ -1719,10 +1720,10 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[106]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osRtxErrorNotify
 </UL>
-<BR>[Called By]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__user_perthread_libspace
-<LI><a href="#[46]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osRtxTimerTick
+<BR>[Called By]<UL><LI><a href="#[46]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osRtxTimerTick
 <LI><a href="#[104]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osRtxPostProcess
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_mutex_initialize
+<LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__user_perthread_libspace
 </UL>
 
 <P><STRONG><a name="[129]"></a>osRtxMemoryAlloc</STRONG> (Thumb, 120 bytes, Stack size 28 bytes, rtx_memory.o(.text.osRtxMemoryAlloc))
@@ -2008,9 +2009,9 @@ Global Symbols
 <P><STRONG><a name="[c7]"></a>osThreadGetId</STRONG> (Thumb, 32 bytes, Stack size 8 bytes, rtx_thread.o(.text.osThreadGetId))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = osThreadGetId
 </UL>
-<BR>[Called By]<UL><LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__user_perthread_libspace
-<LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Test_Fault
+<BR>[Called By]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Test_Fault
 <LI><a href="#[c6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Process_Profile_Sample
+<LI><a href="#[75]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__user_perthread_libspace
 </UL>
 
 <P><STRONG><a name="[ac]"></a>osThreadNew</STRONG> (Thumb, 32 bytes, Stack size 16 bytes, rtx_thread.o(.text.osThreadNew))
@@ -2046,11 +2047,12 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[34]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Thread_Read_Accelerometer
 </UL>
 
-<P><STRONG><a name="[be]"></a>request_conversion</STRONG> (Thumb, 108 bytes, Stack size 24 bytes, adc.o(.text.request_conversion))
-<BR><BR>[Stack]<UL><LI>Max Depth = 80<LI>Call Chain = request_conversion &rArr; osMessageQueueGet &rArr; osRtxPostProcess &rArr; osRtxKernelErrorNotify
+<P><STRONG><a name="[be]"></a>request_conversion</STRONG> (Thumb, 192 bytes, Stack size 64 bytes, adc.o(.text.request_conversion))
+<BR><BR>[Stack]<UL><LI>Max Depth = 120<LI>Call Chain = request_conversion &rArr; osMessageQueueGet &rArr; osRtxPostProcess &rArr; osRtxKernelErrorNotify
 </UL>
 <BR>[Calls]<UL><LI><a href="#[a1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osMessageQueueGet
 <LI><a href="#[a0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osMessageQueuePut
+<LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;osKernelGetTickCount
 </UL>
 <BR>[Called By]<UL><LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_TS_Read
 </UL>

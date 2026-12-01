@@ -46,14 +46,14 @@ Fault_Test_E Fault_Tests[] = {
 //	TR_LCD_mutex_Hold,
 //	TR_LCD_mutex_Delete,
 	//TR_Disable_All_IRQs,
-TR_Disable_ADC_IRQ,
+//TR_Disable_ADC_IRQ,
 //	TR_Disable_PeriphClocks,
 //	TR_High_Priority_Thread,
 //	TR_osKernelLock,
 //	TR_Change_MCU_Clock,
 //	TR_Slow_TPM,
 //	TR_Stack_Overflow,
-//	TR_Fill_Queue, 
+	TR_Fill_Queue, 
 	TR_End // Required to indicate end of list of tests to run 
 };	
 

@@ -122,7 +122,8 @@ uint32_t LCD_TS_Read(PT_T * position) {
 	osDelay(TS_DELAY);
 		
 #if USE_ADC_SERVER
-	yd=request_conversion(LCD_TS_YD_ADC_CHAN, LCD_TS_YD_ADC_MUXSEL);
+	if (request_conversion(LCD_TS_YD_ADC_CHAN, LCD_TS_YD_ADC_MUXSEL, &yd) != osOK)
+		return 0; /* Leave the previous touch position unchanged on timeout. */
 #else
 	// Read inputs
 	ADC0->SC1[0] = LCD_TS_YD_ADC_CHAN; // start conversion on channel YU
@@ -138,7 +139,8 @@ uint32_t LCD_TS_Read(PT_T * position) {
 	osDelay(TS_DELAY);
 	// Read inputs
 #if USE_ADC_SERVER
-	xr=request_conversion(LCD_TS_XR_ADC_CHAN, LCD_TS_XR_ADC_MUXSEL);
+	if (request_conversion(LCD_TS_XR_ADC_CHAN, LCD_TS_XR_ADC_MUXSEL, &xr) != osOK)
+		return 0;
 #else
 	ADC0->SC1[0] = LCD_TS_XR_ADC_CHAN; // start conversion on channel XL
 	while (!(ADC0->SC1[0] & ADC_SC1_COCO_MASK))
