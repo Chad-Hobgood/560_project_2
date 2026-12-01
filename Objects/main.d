@@ -9,4 +9,4 @@
   Source\Profiler\profile.h Source\control.h Source\FX.h \
   Include\config.h Source\UI.h Source\fault.h Include\debug.h \
   Source\LCD\ST7789.h Source\LCD\T6963.h Source\ADC.h Include\I2C.h \
-  Include\MMA8451.h
+  Include\MMA8451.h Source\watchdog.h

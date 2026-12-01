@@ -8,4 +8,4 @@
   Source\LCD\font.h Include\threads.h Include\GPIO_defs.h \
   Include\debug.h Source\control.h Source\FX.h Include\config.h \
   Source\UI.h Source\ADC.h Include\MMA8451.h Source\fault.h \
-  Source\LCD\T6963.h Include\timers.h
+  Source\LCD\T6963.h Include\timers.h Source\watchdog.h

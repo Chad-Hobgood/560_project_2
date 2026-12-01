@@ -338,7 +338,7 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls></MiscControls>
-              <Define>CLOCK_SETUP=1</Define>
+              <Define>CLOCK_SETUP=1,DISABLE_WDOG=0</Define>
               <Undefine></Undefine>
               <IncludePath>./Include;./Source;./Source/LCD;./Source/Profiler</IncludePath>
             </VariousControls>
@@ -601,6 +601,16 @@
               <FileName>I2C.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Source\I2C.c</FilePath>
+            </File>
+            <File>
+              <FileName>watchdog.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\watchdog.h</FilePath>
+            </File>
+            <File>
+              <FileName>watchdog.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\watchdog.c</FilePath>
             </File>
           </Files>
         </Group>

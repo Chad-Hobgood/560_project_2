@@ -12,6 +12,7 @@
 ".\objects\fault.o"
 ".\objects\mma8451.o"
 ".\objects\i2c.o"
+".\objects\watchdog.o"
 ".\objects\lcd_graphics.o"
 ".\objects\lcd_text.o"
 ".\objects\lucida_8x13.o"

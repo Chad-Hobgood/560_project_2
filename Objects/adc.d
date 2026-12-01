@@ -6,4 +6,4 @@
   Include\GPIO_defs.h Include\debug.h Include\config.h Source\control.h \
   Source\FX.h Source\UI.h Source\LCD\LCD.h Include\misc.h \
   Source\LCD\colors.h Source\LCD\LCD_driver.h Include\timers.h \
-  Include\delay.h Include\LEDs.h Source\ADC.h
+  Include\delay.h Include\LEDs.h Source\ADC.h Source\watchdog.h

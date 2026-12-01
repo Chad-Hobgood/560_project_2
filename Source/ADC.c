@@ -14,6 +14,7 @@
 #include "UI.h"
 #include "FX.h"
 #include "ADC.h"
+#include "watchdog.h"
 
 osMessageQueueId_t  ADC_RequestQueue;
 osMessageQueueId_t  ADC_ResponseQueue;
@@ -44,6 +45,7 @@ void ADC0_IRQHandler() {
 
 	if (modeHBLED) {
 		Control_HBLED();
+		WDT_AdcHeartbeat();
 		t1=TPM0->CNT;
 		t2=TPM0->CNT;
 		diff=PWM_PERIOD-(int)t2;

@@ -23,10 +23,19 @@
 #include "MMA8451.h"
 #include "fault.h"
 #include "config.h"
+#include "watchdog.h"
+
+extern volatile uint32_t adc_heartbeat; //this is a counter for the adc to say like hey i'm alive dawg
+ extern volatile uint32_t setpoint_heartbeat; //this is like hey the setpoint thread isn't dead
+
+
+
 
 void Thread_Read_Touchscreen(void * arg); // 
 void Thread_Draw_Waveforms(void * arg);
 void Thread_Draw_UI_Controls(void * arg);
+void WDT_CreateThread(void);
+static void Thread_Watchdog(void *arg);
 
 #if !SCOPE_SYNC_WITH_RTOS
 extern volatile char buf_state; 
@@ -72,7 +81,7 @@ const osThreadAttr_t Read_Accelerometer_attr = {
 
 void Create_OS_Objects(void) {
 	LCD_Create_OS_Objects();
-	
+	WDT_CreateThread();
 	t_Read_TS = osThreadNew(Thread_Read_Touchscreen, NULL, &Read_Touchscreen_attr);  
 	t_DW = osThreadNew(Thread_Draw_Waveforms, NULL, &Draw_Waveforms_attr);
 	t_DUC = osThreadNew(Thread_Draw_UI_Controls, NULL, &Update_UI_Controls_attr);
@@ -245,6 +254,7 @@ void Thread_Draw_UI_Controls(void * arg) {
 		osDelayUntil(tick); 
 		DEBUG_START(DBG_TUSP_POS);
 		Update_Set_Current();
+		WDT_SetpointHeartbeat();
 		DEBUG_STOP(DBG_TUSP_POS);
 	}
  }
@@ -274,5 +284,42 @@ void Thread_Read_Accelerometer(void * arg) {
 		}
 		DEBUG_STOP(DBG_TREADACC_POS);
 	}
+}
+
+
+
+
+//NEW THREADS UNDER THIS LINE =============
+/* watchdog.c: only this thread services the COP after startup */
+static void Thread_Watchdog(void *arg) {
+    uint32_t last_adc = adc_heartbeat;
+    uint32_t last_setpoint = setpoint_heartbeat;
+
+    (void)arg;
+
+    for (;;) {
+        osDelay(100U); /* 100 ms with the project's 1 kHz RTOS tick. */
+
+        uint32_t adc = adc_heartbeat;
+        uint32_t setpoint = setpoint_heartbeat;
+
+        if ((adc != last_adc) && (setpoint != last_setpoint)) {
+            last_adc = adc;
+            last_setpoint = setpoint;
+            WDT_Service();
+        }
+        /* If either process stops, let the hardware reset the MCU. */
+    }
+}
+
+void WDT_CreateThread(void) {
+    static const osThreadAttr_t attr = {
+        .priority = osPriorityAboveNormal,
+        .stack_size = 256U
+    };
+
+    if (osThreadNew(Thread_Watchdog, NULL, &attr) == NULL) {
+        for (;;) { } /* COP will reset if thread creation fails. */
+    }
 }
 
