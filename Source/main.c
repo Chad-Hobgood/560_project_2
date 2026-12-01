@@ -105,10 +105,7 @@ int main (void) {
 	
 	LCD_Erase();
 	WDT_BootService();
-	
-
 	Init_Buck_HBLED();
-	
 	Fault_Init();
 	
 	Create_OS_Objects();
