@@ -168,22 +168,6 @@
         <Bp>
           <Number>1</Number>
           <Type>0</Type>
-          <LineNumber>566</LineNumber>
-          <EnabledFlag>1</EnabledFlag>
-          <Address>4</Address>
-          <ByteObject>0</ByteObject>
-          <HtxType>0</HtxType>
-          <ManyObjects>0</ManyObjects>
-          <SizeOfObject>0</SizeOfObject>
-          <BreakByAccess>0</BreakByAccess>
-          <BreakIfRCount>1</BreakIfRCount>
-          <Filename>\home\runner\work\CMSIS-RTX\CMSIS-RTX\Library\tmp\RTX_Library\ARMv6M\Library\\home\runner\work\CMSIS-RTX\CMSIS-RTX\Source\rtx_mempool.c</Filename>
-          <ExecCommand></ExecCommand>
-          <Expression>\\\/home/runner/work/CMSIS-RTX/CMSIS-RTX/Source/rtx_mempool.c\566</Expression>
-        </Bp>
-        <Bp>
-          <Number>2</Number>
-          <Type>0</Type>
           <LineNumber>508</LineNumber>
           <EnabledFlag>1</EnabledFlag>
           <Address>0</Address>
@@ -278,6 +262,16 @@
           <count>15</count>
           <WinNumber>1</WinNumber>
           <ItemText>ADC_RequestQueue</ItemText>
+        </Ww>
+        <Ww>
+          <count>16</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>ADC_RejectedRequestCount</ItemText>
+        </Ww>
+        <Ww>
+          <count>17</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>plantPID_FX.iGain,0x0A</ItemText>
         </Ww>
       </WatchWindow1>
       <ScvdPack>

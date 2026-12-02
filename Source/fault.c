@@ -53,7 +53,7 @@ Fault_Test_E Fault_Tests[] = {
 //	TR_Change_MCU_Clock,
 //	TR_Slow_TPM,
 //	TR_Stack_Overflow,
-	TR_Fill_Queue, 
+	//TR_Fill_Queue, 
 	TR_End // Required to indicate end of list of tests to run 
 };	
 

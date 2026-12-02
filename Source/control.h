@@ -149,6 +149,7 @@ extern volatile int g_enable_flash;
 extern volatile int error;
 
 extern SPidFX plantPID_FX;
+extern volatile uint32_t PID_FX_GainRecoveryCount; // Let other files and the debugger inspect the repair count.
 extern SPid plantPID;
 
 // Hardware configuration

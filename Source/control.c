@@ -63,6 +63,18 @@ SPidFX plantPID_FX = {FL_TO_FX(0), // dState
 	D_GAIN_FX  // dGain
 };
 
+volatile uint32_t PID_FX_GainRecoveryCount; // Count repairs so the fault is visible in the debugger.
+
+static void Control_RepairPIDFXGain(void) { // Check the gain before the PID calculation uses it.
+	volatile FX16_16 *const integral_gain = &plantPID_FX.iGain; // Read the shared gain from memory each time.
+	const FX16_16 expected_gain = (FX16_16)I_GAIN_FX; // Use the configured gain, 3000 in this build.
+
+	if (*integral_gain != expected_gain) { // Detect the value changed by the fault injector.
+		*integral_gain = expected_gain; // Restore the gain before it affects PWM duty cycle.
+		++PID_FX_GainRecoveryCount; // Record this repair for debugger inspection.
+	} // Leave the gain untouched when it already matches the configuration.
+} // Finish the check and return to the control calculation.
+
 
 // this is like the damping stuff
 
@@ -255,6 +267,7 @@ void Control_HBLED(void) {
 				g_duty_cycle += UpdatePID(&plantPID, g_set_current_mA - g_measured_current_mA, g_measured_current_mA);
 				break;
 			case PID_FX:
+				Control_RepairPIDFXGain(); // Repair a corrupted integral gain before calculating the PID output.
 				error_FX = INT_TO_FX(g_set_current_mA - g_measured_current_mA);
 				change_FX = UpdatePID_FX(&plantPID_FX, error_FX, INT_TO_FX(g_measured_current_mA));
 				g_duty_cycle += FX_TO_INT(change_FX);
